@@ -1,0 +1,16 @@
+# IntelliJ IDEA settings
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Maven build output
+target/
+
+# Kotlin
+.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db

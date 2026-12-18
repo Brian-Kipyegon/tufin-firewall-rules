@@ -23,14 +23,17 @@ public class RuleSet {
         return "DENY";
     }
 
-    /** The AcmeCorp ruleset exactly as given, in the given order (including its two problems). */
+    /**
+     * The corrected AcmeCorp ruleset (Day 2 fix).
+     * Fix 1: the flagged-contractor DENY now sits above the broad staff ALLOW, so it is no longer shadowed.
+     * Fix 2: the "telnet (23) from anywhere ALLOW" rule is removed, so the default DENY blocks it.
+     */
     public static RuleSet buildAcmeRuleSet() {
         RuleSet ruleSet = new RuleSet();
-        ruleSet.addRule(new FirewallRule("10.", "192.168.1.", 443, "ALLOW"));          // 1 staff to web servers
-        ruleSet.addRule(new FirewallRule("10.0.0.50", "192.168.1.", 0, "DENY"));       // 2 flagged contractor
-        ruleSet.addRule(new FirewallRule("", "", 23, "ALLOW"));                        // 3 telnet from anywhere
-        ruleSet.addRule(new FirewallRule("203.0.113.45", "192.168.1.5", 8443, "ALLOW")); // 4 vendor nightly feed
-        ruleSet.addRule(new FirewallRule("", "", 0, "DENY"));                          // 5 deny all
+        ruleSet.addRule(new FirewallRule("10.0.0.50", "192.168.1.", 0, "DENY"));       // 1 flagged contractor (moved up)
+        ruleSet.addRule(new FirewallRule("10.", "192.168.1.", 443, "ALLOW"));          // 2 staff to web servers
+        ruleSet.addRule(new FirewallRule("203.0.113.45", "192.168.1.5", 8443, "ALLOW")); // 3 vendor nightly feed
+        ruleSet.addRule(new FirewallRule("", "", 0, "DENY"));                          // 4 deny all
         return ruleSet;
     }
 
